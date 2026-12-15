@@ -45,7 +45,7 @@
             <span id="scene-current">1</span><span class="scene-counter__sep">/</span><span id="scene-total">8</span>
           </p>
 
-          <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+          <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" title="Earned It (Fifty Shades of Grey) by The Weeknd">
             <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M9 17.5V6.8l9-1.8v10.7" />
               <circle cx="6.8" cy="17.6" r="2.3" />
@@ -96,7 +96,7 @@
               </button>
             </li>
             <li>
-              <button class="progress__step" type="button" data-goto="7" aria-label="Scene 8 of 8: Ari and Mae">
+              <button class="progress__step" type="button" data-goto="7" aria-label="Scene 8 of 8: Tim and Aris">
                 <span class="progress__bar"></span>
               </button>
             </li>
@@ -238,6 +238,21 @@
                   <span class="polaroid__title">Aris in blue</span>
                 </figcaption>
               </figure>
+
+              <figure class="polaroid">
+                <div class="polaroid__frame">
+                  <img
+                    src="assets/img/aris-full-body.png"
+                    width="560"
+                    height="685"
+                    loading="lazy"
+                    alt="Aris in a gown, smiling and holding balloons outdoors"
+                  />
+                </div>
+                <figcaption class="polaroid__caption">
+                  <span class="polaroid__title">Aris on a favorite day</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -321,19 +336,34 @@
           </div>
         </section>
 
-        <!-- Scene 8 · Ari and Mae -->
+        <!-- Scene 8 · Tim and Aris -->
         <section class="scene scene--final" id="scene-8" data-scene="7" aria-labelledby="scene-8-title" inert aria-hidden="true">
           <div class="scene__inner scene__inner--final">
-            <p class="scene__kicker anim anim--up" style="--d: 0">Ari and Mae</p>
+            <p class="scene__kicker anim anim--up" style="--d: 0">Tim and Aris</p>
             <h2 class="scene__title scene__title--section anim anim--up" id="scene-8-title" tabindex="-1" style="--d: 1">
               Side by side, <em>always.</em>
             </h2>
             <p class="scene__body scene__body--center anim anim--fade" style="--d: 2">
-              Two favorite names, one favorite person. Some things are simply better together.
+              From Tim, to Aris. Some things are simply better together.
             </p>
 
             <div class="duo">
               <figure class="photo-card anim anim--left" style="--d: 2">
+                <div class="photo-card__frame">
+                  <img
+                    src="assets/img/tim-portrait-face.jpg"
+                    width="480"
+                    height="640"
+                    loading="lazy"
+                    alt="Black-and-white portrait of Tim, resting his hand against his temple"
+                  />
+                </div>
+                <figcaption class="photo-card__caption">
+                  <span class="photo-card__name">Tim</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card anim anim--right" style="--d: 3">
                 <div class="photo-card__frame">
                   <img
                     src="assets/img/aris-portrait-face.jpg"
@@ -344,22 +374,7 @@
                   />
                 </div>
                 <figcaption class="photo-card__caption">
-                  <span class="photo-card__name">Ari</span>
-                </figcaption>
-              </figure>
-
-              <figure class="photo-card anim anim--right" style="--d: 3">
-                <div class="photo-card__frame">
-                  <img
-                    src="assets/img/aris-full-body.png"
-                    width="560"
-                    height="685"
-                    loading="lazy"
-                    alt="Aris in a gown, smiling and holding balloons outdoors"
-                  />
-                </div>
-                <figcaption class="photo-card__caption">
-                  <span class="photo-card__name">Mae</span>
+                  <span class="photo-card__name">Aris</span>
                 </figcaption>
               </figure>
             </div>
@@ -392,6 +407,8 @@
     <noscript>
       <p class="noscript-note">Enable JavaScript to move through the scenes and hear the music.</p>
     </noscript>
+
+    <audio id="story-music" preload="none" loop></audio>
 
     <script src="script.js" defer></script>
   </body>

@@ -125,11 +125,11 @@ All controls keep a 44px minimum hit height except progress segments (32px heigh
 1. **Opening** — "A Letter for You" with seal mark, kicker, lead, handwritten hint.
 2. **From Tim** — three-photo cluster of Tim (lead portrait + two side photos) with caption, handwritten kicker and message.
 3. **What you do to me** — centered feelings statement.
-4. **The moments I keep** — text column + two-polaroid memory gallery (coffee-cup illustration and Aris in blue).
+4. **The moments I keep** — text column + three-polaroid memory gallery (coffee-cup illustration, Aris in blue, Aris on a favorite day).
 5. **Thank you** — appreciation statement.
 6. **The letter** — left-aligned handwritten letter sheet with date, salutation, four paragraphs, sign-off and flourish.
 7. **Always** — final emotional message with "Forever in my thoughts." closing line.
-8. **Ari and Mae** — two side-by-side photo cards (Aris paint portrait + Aris in a gown) + "With all my love, Tim".
+8. **Tim and Aris** — two side-by-side photo cards (Tim's portrait + Aris's paint portrait) with "From Tim, to Aris." and "With all my love, Tim".
 
 Navigation: click/tap anywhere in the stage, Next/Back buttons (Next becomes "Read again" on scene 8 and wraps to scene 1), clickable progress segments, `ArrowRight/Down/PageDown/Space/Enter` next, `ArrowLeft/Up/PageUp` previous, `Home` first, `End` last. After each change, focus moves to the scene heading, `aria-hidden`/`inert` swap, and a polite live region announces "Scene N of 8: <title>". Interactive controls are exempt from the Enter/Space global shortcut.
 
@@ -142,6 +142,7 @@ Navigation: click/tap anywhere in the stage, Next/Back buttons (Next becomes "Re
 - **Content choreography:** children use 860ms `anim-rise`, `anim-fade`, `anim-zoom` (0.94→1), `anim-left`/`anim-right` (±26px), or `anim-ink` (fade + blur); stagger `--d × 95ms + 90ms`.
 - **Hover:** frame straighten + 5px lift in 420ms, image zoom 900ms (only under `hover: hover`).
 - **Reduced motion:** all animation/transition durations collapse, content is forced visible with no transforms, scene entry is disabled, particles are off, and music remains an explicit toggle.
+- **Music:** the toggle controls a looping HTML audio element playing the official 30-second preview of "Earned It" by The Weeknd, resolved at runtime through the iTunes Search API (with a cached preview URL fallback). Audio is only fetched/played after the user presses Play.
 - **Not yet tokenized:** durations (200/220/260/420/860/900ms) and rotation angles for framed photos are component-local values.
 
 ---

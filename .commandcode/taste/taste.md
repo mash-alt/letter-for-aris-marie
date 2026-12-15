@@ -1,0 +1,1 @@
+- When the user supplies a folder of assets, expects all of them to be used rather than having extras excluded or gitignored; corrects the assistant when provided media is left unused. Confidence: 0.55

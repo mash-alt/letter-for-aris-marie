@@ -672,11 +672,11 @@ h2[tabindex="-1"]:focus {
 
 .memories-gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(0.75rem, 2vw, 1.5rem);
+  gap: clamp(0.5rem, 1.4vw, 1rem);
   justify-self: center;
-  width: min(100%, 30rem);
+  width: min(100%, 33rem);
   margin: 0;
 }
 
@@ -689,7 +689,11 @@ h2[tabindex="-1"]:focus {
 }
 
 .memories-gallery .polaroid:nth-child(2) {
-  margin-top: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.memories-gallery .polaroid:nth-child(3) {
+  margin-top: var(--space-4);
 }
 
 .memories-gallery .polaroid:nth-child(1) .polaroid__frame {
@@ -700,12 +704,17 @@ h2[tabindex="-1"]:focus {
   rotate: 1.4deg;
 }
 
+.memories-gallery .polaroid:nth-child(3) .polaroid__frame {
+  rotate: -1deg;
+}
+
 .memories-gallery .polaroid__caption {
   margin-top: var(--space-3);
 }
 
 .memories-gallery .polaroid__title {
-  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  text-wrap: balance;
 }
 
 .portrait__frame,
@@ -1115,7 +1124,15 @@ h2[tabindex="-1"]:focus {
   }
 
   .memories-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: min(100%, 22rem);
+  }
+
+  .memories-gallery .polaroid:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 11rem);
+    margin-top: var(--space-4);
   }
 
   .portrait__caption,
@@ -1174,6 +1191,10 @@ h2[tabindex="-1"]:focus {
 
   .memories-gallery .polaroid:nth-child(2) {
     margin-top: var(--space-5);
+  }
+
+  .memories-gallery .polaroid:nth-child(3) {
+    margin-top: var(--space-4);
   }
 
   .photo-card__frame {

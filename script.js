@@ -311,178 +311,85 @@ function initParticles() {
 initParticles();
 
 /* --------------------------------------------------------------------------
-   Ambient background music
-   A small generative piece built from Web Audio, so the page needs no audio
-   file. Swap this for an <audio> element if you prefer a recorded track.
+   Background music: "Earned It (Fifty Shades of Grey)" by The Weeknd
+   Plays Apple's official 30-second preview, resolved through the public
+   iTunes Search API, so no copyrighted audio file is stored in the repo.
+   To use your own licensed copy instead, point audio.src at a local file
+   under assets/music/ (for example assets/music/earned-it.mp3).
    -------------------------------------------------------------------------- */
 
 function initMusic() {
   const button = document.getElementById('music-toggle');
   const label = document.getElementById('music-label');
-  if (!button) return;
+  const audio = document.getElementById('story-music');
+  if (!button || !audio) return;
 
-  const AudioCtor = window.AudioContext || window.webkitAudioContext;
-  const SCALE = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+  const SEARCH_URL =
+    'https://itunes.apple.com/search?term=earned+it+fifty+shades+of+grey+the+weeknd&entity=song&limit=10&country=US';
+  const TRACK_FALLBACK_URL =
+    'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/13/7a/04137aba-99fa-6331-81d5-d69097ab97be/mzaf_3869073502048666760.plus.aac.p.m4a';
+  const TARGET_VOLUME = 0.55;
+  const FADE_MS = 900;
 
-  let ctx = null;
-  let master = null;
-  let delay = null;
-  let padNodes = [];
-  let padCleanupTimer = 0;
-  let noteTimer = 0;
+  let sourcePromise = null;
+  let fadeFrame = 0;
   let labelResetTimer = 0;
   let playing = false;
-  let noteIndex = 2;
 
-  function buildGraph() {
-    if (!AudioCtor) return;
-    ctx = new AudioCtor();
-    master = ctx.createGain();
-    master.gain.value = 0;
-    master.connect(ctx.destination);
+  audio.loop = true;
+  audio.preload = 'auto';
 
-    delay = ctx.createDelay(1.0);
-    delay.delayTime.value = 0.36;
-    const delayTone = ctx.createBiquadFilter();
-    delayTone.type = 'lowpass';
-    delayTone.frequency.value = 1600;
-    const feedback = ctx.createGain();
-    feedback.gain.value = 0.24;
-    delay.connect(delayTone);
-    delayTone.connect(master);
-    delayTone.connect(feedback);
-    feedback.connect(delay);
+  function pickPreview(results) {
+    if (!Array.isArray(results) || results.length === 0) return null;
+    const weekndTracks = results.filter(
+      (track) =>
+        typeof track.previewUrl === 'string' &&
+        /the weeknd/i.test(track.artistName || '') &&
+        /earned it/i.test(track.trackName || ''),
+    );
+    if (weekndTracks.length === 0) return null;
+    const soundtrack = weekndTracks.find((track) =>
+      /fifty shades of grey \(original motion picture soundtrack\)/i.test(track.collectionName || ''),
+    );
+    const fiftyShades = weekndTracks.find((track) =>
+      /fifty shades/i.test(`${track.trackName} ${track.collectionName}`),
+    );
+    return (soundtrack || fiftyShades || weekndTracks[0]).previewUrl;
   }
 
-  function startPad() {
-    const now = ctx.currentTime;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 620;
-    filter.Q.value = 0.4;
-    const padGain = ctx.createGain();
-    padGain.gain.value = 0.16;
-    filter.connect(padGain);
-    padGain.connect(master);
-
-    const chord = [
-      { freq: 130.81, type: 'sine', gain: 0.34, detune: -4, lfo: 0.05, depth: 0.1 },
-      { freq: 196.0, type: 'triangle', gain: 0.18, detune: 5, lfo: 0.063, depth: 0.06 },
-      { freq: 329.63, type: 'triangle', gain: 0.14, detune: -6, lfo: 0.078, depth: 0.05 },
-    ];
-    const nodes = [];
-    for (const voice of chord) {
-      const osc = ctx.createOscillator();
-      osc.type = voice.type;
-      osc.frequency.value = voice.freq;
-      osc.detune.value = voice.detune;
-      const gain = ctx.createGain();
-      gain.gain.value = voice.gain;
-      const lfo = ctx.createOscillator();
-      lfo.frequency.value = voice.lfo;
-      const lfoGain = ctx.createGain();
-      lfoGain.gain.value = voice.depth;
-      lfo.connect(lfoGain);
-      lfoGain.connect(gain.gain);
-      osc.connect(gain);
-      gain.connect(filter);
-      osc.start(now);
-      lfo.start(now);
-      nodes.push(osc, lfo);
+  function resolveTrackUrl() {
+    if (!sourcePromise) {
+      sourcePromise = fetch(SEARCH_URL)
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => pickPreview(data?.results) || TRACK_FALLBACK_URL)
+        .catch(() => TRACK_FALLBACK_URL);
     }
-    padNodes = nodes;
+    return sourcePromise;
   }
 
-  function stopPad() {
-    const nodes = padNodes;
-    padNodes = [];
-    window.clearTimeout(padCleanupTimer);
-    padCleanupTimer = window.setTimeout(() => {
-      for (const node of nodes) {
-        try {
-          node.stop();
-        } catch {
-          // already stopped
-        }
+  function applyVolume(value) {
+    audio.volume = Math.max(0, Math.min(1, value));
+  }
+
+  function fadeTo(target, duration, onDone) {
+    window.cancelAnimationFrame(fadeFrame);
+    if (prefersReducedMotion() || duration <= 0) {
+      applyVolume(target);
+      if (onDone) onDone();
+      return;
+    }
+    const start = audio.volume;
+    const started = performance.now();
+    const step = (now) => {
+      const progress = Math.min(1, (now - started) / duration);
+      applyVolume(start + (target - start) * progress);
+      if (progress < 1) {
+        fadeFrame = window.requestAnimationFrame(step);
+      } else if (onDone) {
+        onDone();
       }
-    }, 1500);
-  }
-
-  function playNote() {
-    if (!ctx || !playing) return;
-    const now = ctx.currentTime;
-    const direction = Math.random() < 0.5 ? -1 : 1;
-    const step = Math.random() < 0.62 ? 1 : 2;
-    noteIndex = Math.min(SCALE.length - 1, Math.max(0, noteIndex + direction * step));
-    const freq = SCALE[noteIndex];
-
-    const osc = ctx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.value = freq;
-    const shimmer = ctx.createOscillator();
-    shimmer.type = 'triangle';
-    shimmer.frequency.value = freq * 2;
-    const shimmerGain = ctx.createGain();
-    shimmerGain.gain.value = 0.1;
-    const gain = ctx.createGain();
-    const peak = 0.08 + Math.random() * 0.06;
-    const ring = 2.4 + Math.random() * 0.9;
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(peak, now + 0.05);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + ring);
-
-    osc.connect(gain);
-    shimmer.connect(shimmerGain);
-    shimmerGain.connect(gain);
-    gain.connect(master);
-    gain.connect(delay);
-
-    const end = now + ring + 0.2;
-    osc.start(now);
-    shimmer.start(now);
-    osc.stop(end);
-    shimmer.stop(end);
-  }
-
-  function scheduleNotes(wait = 300) {
-    window.clearTimeout(noteTimer);
-    noteTimer = window.setTimeout(() => {
-      if (!playing) return;
-      playNote();
-      const rest = Math.random() < 0.2 ? 1400 : 0;
-      scheduleNotes(1000 + Math.random() * 1500 + rest);
-    }, wait);
-  }
-
-  async function start() {
-    if (!AudioCtor) return false;
-    if (!ctx) buildGraph();
-    if (!ctx || !master) return false;
-    try {
-      await ctx.resume();
-    } catch {
-      return false;
-    }
-    playing = true;
-    const now = ctx.currentTime;
-    master.gain.cancelScheduledValues(now);
-    master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now);
-    master.gain.exponentialRampToValueAtTime(0.5, now + 2.4);
-    startPad();
-    scheduleNotes(400);
-    return true;
-  }
-
-  function stop() {
-    playing = false;
-    window.clearTimeout(noteTimer);
-    noteTimer = 0;
-    stopPad();
-    if (!ctx || !master) return;
-    const now = ctx.currentTime;
-    master.gain.cancelScheduledValues(now);
-    master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+    };
+    fadeFrame = window.requestAnimationFrame(step);
   }
 
   function setButtonState(isPlaying) {
@@ -490,25 +397,58 @@ function initMusic() {
     if (label) label.textContent = isPlaying ? 'Pause music' : 'Play music';
   }
 
+  function showUnavailable() {
+    if (label) label.textContent = 'Music unavailable';
+    window.clearTimeout(labelResetTimer);
+    labelResetTimer = window.setTimeout(() => {
+      if (!playing) setButtonState(false);
+    }, 2200);
+  }
+
+  async function startPlayback() {
+    const url = await resolveTrackUrl();
+    if (audio.src !== url) audio.src = url;
+    applyVolume(0);
+    try {
+      await audio.play();
+    } catch {
+      return false;
+    }
+    playing = true;
+    setButtonState(true);
+    fadeTo(TARGET_VOLUME, FADE_MS);
+    return true;
+  }
+
+  function stopPlayback() {
+    playing = false;
+    setButtonState(false);
+    fadeTo(0, 500, () => {
+      if (!playing) audio.pause();
+    });
+  }
+
+  audio.addEventListener('error', () => {
+    if (!playing) return;
+    playing = false;
+    setButtonState(false);
+    showUnavailable();
+  });
+
+  // Warm the preview URL lookup so the first tap starts quickly.
+  resolveTrackUrl();
+
   button.addEventListener('click', async () => {
     window.clearTimeout(labelResetTimer);
     if (playing) {
-      stop();
-      setButtonState(false);
+      stopPlayback();
       return;
     }
     if (button.dataset.busy === 'true') return;
     button.dataset.busy = 'true';
-    const started = await start();
+    const started = await startPlayback();
     button.dataset.busy = 'false';
-    if (started) {
-      setButtonState(true);
-    } else {
-      if (label) label.textContent = 'Music unavailable';
-      labelResetTimer = window.setTimeout(() => {
-        if (!playing) setButtonState(false);
-      }, 2200);
-    }
+    if (!started) showUnavailable();
   });
 }
 
