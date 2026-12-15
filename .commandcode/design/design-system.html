@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design system · A Letter for Aris Marie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+    <style>
+      body {
+        overflow: auto;
+        height: auto;
+      }
+
+      .ds {
+        width: min(100% - 2.5rem, 68rem);
+        margin: 2.5rem auto 4rem;
+      }
+
+      .ds-head {
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ds-kicker {
+        margin-bottom: 0.5rem;
+        font-family: var(--font-hand);
+        font-size: 1.4rem;
+        color: var(--gold-deep);
+      }
+
+      .ds h1 {
+        margin-bottom: 0.75rem;
+        font-family: var(--font-display);
+        font-size: var(--text-title);
+        font-weight: 500;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+
+      .ds-intro {
+        max-width: 45rem;
+        color: var(--ink-soft);
+        line-height: 1.7;
+      }
+
+      .ds section {
+        padding-block: 2.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ds h2 {
+        margin-bottom: 0.35rem;
+        font-family: var(--font-display);
+        font-size: 1.9rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .ds-note {
+        margin-bottom: 1.5rem;
+        color: var(--ink-muted);
+        font-size: var(--text-sm);
+      }
+
+      .ds h3 {
+        margin: 1.75rem 0 0.85rem;
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+      }
+
+      .ds code {
+        font-family: ui-monospace, "Cascadia Code", monospace;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .ds-swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+        gap: 1rem;
+      }
+
+      .ds-swatch__chip {
+        display: block;
+        height: 4.5rem;
+        margin-bottom: 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+      }
+
+      .ds-swatch strong {
+        display: block;
+        font-size: var(--text-sm);
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .ds-swatch span {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .ds-type {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .ds-type__row {
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: baseline;
+      }
+
+      .ds-type__label {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      .ds-hero-type {
+        font-family: var(--font-display);
+        font-size: var(--text-hero);
+        font-weight: 500;
+        line-height: 0.98;
+        letter-spacing: -0.012em;
+        color: var(--ink);
+      }
+
+      .ds-hero-type em {
+        font-style: italic;
+        color: var(--gold-deep);
+      }
+
+      .ds-title-type {
+        font-family: var(--font-display);
+        font-size: var(--text-title);
+        font-weight: 500;
+        line-height: 1.06;
+        color: var(--ink);
+      }
+
+      .ds-title-type em {
+        font-style: italic;
+        color: var(--gold-deep);
+      }
+
+      .ds-hand-type {
+        font-family: var(--font-hand);
+        font-size: var(--text-hand);
+        line-height: 1.35;
+        color: var(--gold-deep);
+      }
+
+      .ds-body-type {
+        max-width: 58ch;
+        font-family: var(--font-body);
+        font-size: var(--text-base);
+        line-height: 1.8;
+        color: var(--ink-soft);
+      }
+
+      .ds-letter-type {
+        max-width: 62ch;
+        font-family: var(--font-hand);
+        font-size: var(--text-letter);
+        line-height: 1.46;
+        color: var(--ink);
+      }
+
+      .ds-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .ds-shapes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .ds-shape {
+        display: grid;
+        place-items: center;
+        min-width: 7.5rem;
+        min-height: 4.5rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      .ds-progress-wrap {
+        width: min(100%, 28rem);
+      }
+
+      .ds-cluster {
+        display: grid;
+        gap: 2rem;
+        justify-items: center;
+        padding: clamp(1rem, 3vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-paper);
+        background: color-mix(in srgb, var(--surface) 70%, transparent);
+      }
+
+      .ds-letter {
+        max-width: 34rem;
+      }
+
+      .ds-photos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .ds-photo {
+        width: min(42vw, 11rem);
+        margin: 0;
+      }
+
+      @media (max-width: 640px) {
+        .ds-type__row {
+          grid-template-columns: 1fr;
+          gap: 0.35rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="ds">
+      <header class="ds-head">
+        <p class="ds-kicker">A Letter for Aris Marie</p>
+        <h1>Design system</h1>
+        <p class="ds-intro">
+          Extracted from the live tokens in <code>../../styles.css</code>. Every swatch, specimen, and component
+          below consumes the real custom properties, so this page cannot drift from the site. Register: brand.
+          Eight-scene full-viewport slideshow. Light only.
+        </p>
+      </header>
+
+      <section aria-labelledby="ds-color-title">
+        <h2 id="ds-color-title">Color</h2>
+        <p class="ds-note">All text pairs measured against WCAG 2.1 AA; lowest text pair is 4.79:1. Translucent overlays derive from tokens with color-mix.</p>
+        <div class="ds-swatches">
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--paper)"></span><strong>--paper</strong><span>#fbf5ec</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--surface)"></span><strong>--surface</strong><span>#fffdf8</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--highlight)"></span><strong>--highlight</strong><span>#ffffff</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--blush)"></span><strong>--blush</strong><span>#f4dedb</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--blush-deep)"></span><strong>--blush-deep</strong><span>#e9c5c1</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--rose)"></span><strong>--rose</strong><span>#c88f8b</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--gold)"></span><strong>--gold</strong><span>#c2a167</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--gold-deep)"></span><strong>--gold-deep</strong><span>#82602f</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--gold-soft)"></span><strong>--gold-soft</strong><span>#e6d3ae</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--ink)"></span><strong>--ink</strong><span>#3d2c24</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--ink-hover)"></span><strong>--ink-hover</strong><span>#4c392f</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--ink-soft)"></span><strong>--ink-soft</strong><span>#6e564a</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--ink-muted)"></span><strong>--ink-muted</strong><span>#7a6153</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--focus)"></span><strong>--focus</strong><span>#7c5a2e</span></div>
+          <div class="ds-swatch"><span class="ds-swatch__chip" style="background: var(--line-strong)"></span><strong>--line-strong</strong><span>rgba ink 26%</span></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ds-type-title">
+        <h2 id="ds-type-title">Typography</h2>
+        <p class="ds-note">Literary serif for display, handwriting for the letter and asides, quiet sans for interface copy.</p>
+        <div class="ds-type">
+          <div class="ds-type__row">
+            <span class="ds-type__label"><code>--font-display</code><br /><code>--text-hero</code></span>
+            <p class="ds-hero-type">A Letter <em>for You</em></p>
+          </div>
+          <div class="ds-type__row">
+            <span class="ds-type__label"><code>--font-display</code><br /><code>--text-title</code></span>
+            <p class="ds-title-type">You make ordinary days <em>extraordinary.</em></p>
+          </div>
+          <div class="ds-type__row">
+            <span class="ds-type__label"><code>--font-hand</code><br /><code>--text-hand</code></span>
+            <p class="ds-hand-type">You feel like home.</p>
+          </div>
+          <div class="ds-type__row">
+            <span class="ds-type__label"><code>--font-hand</code><br /><code>--text-letter</code></span>
+            <p class="ds-letter-type">My dearest Aris Marie, I have started this letter so many times in my head.</p>
+          </div>
+          <div class="ds-type__row">
+            <span class="ds-type__label"><code>--font-body</code><br /><code>--text-base</code></span>
+            <p class="ds-body-type">
+              Aris Marie, I am better at feeling things than saying them out loud. So I put the words here, where
+              they could wait for you.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ds-space-title">
+        <h2 id="ds-space-title">Spacing, radius, depth</h2>
+        <p class="ds-note">Four-pixel base unit; radius is assigned per role rather than one global value.</p>
+        <div class="ds-shapes">
+          <div class="ds-shape" style="border-radius: var(--radius-photo); box-shadow: var(--shadow-photo)">--radius-photo<br />3px · photo frames</div>
+          <div class="ds-shape" style="border-radius: var(--radius-sm)">--radius-sm<br />4px · controls</div>
+          <div class="ds-shape" style="border-radius: var(--radius-paper); box-shadow: var(--shadow-soft)">--radius-paper<br />10px · letter</div>
+          <div class="ds-shape" style="border-radius: var(--radius-pill)">--radius-pill<br />music toggle only</div>
+        </div>
+        <h3>Space tokens</h3>
+        <div class="ds-row">
+          <code>--space-1 0.25rem</code><code>--space-2 0.5rem</code><code>--space-3 0.75rem</code>
+          <code>--space-4 1rem</code><code>--space-5 1.25rem</code><code>--space-6 1.5rem</code><code>--space-8 2rem</code>
+        </div>
+      </section>
+
+      <section aria-labelledby="ds-controls-title">
+        <h2 id="ds-controls-title">Controls</h2>
+        <p class="ds-note">Native buttons. Pressed music toggle changes icon, label, and fill together. Focus uses the shared --focus ring.</p>
+
+        <h3>Music toggle</h3>
+        <div class="ds-row">
+          <button class="music-toggle" type="button" aria-pressed="false">
+            <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 17.5V6.8l9-1.8v10.7" /><circle cx="6.8" cy="17.6" r="2.3" /><circle cx="15.8" cy="15.8" r="2.3" />
+            </svg>
+            <svg class="music-toggle__icon music-toggle__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8.5 6.5v11M15.5 6.5v11" />
+            </svg>
+            <span class="music-toggle__label">Play music</span>
+          </button>
+          <button class="music-toggle" type="button" aria-pressed="true">
+            <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 17.5V6.8l9-1.8v10.7" /><circle cx="6.8" cy="17.6" r="2.3" /><circle cx="15.8" cy="15.8" r="2.3" />
+            </svg>
+            <svg class="music-toggle__icon music-toggle__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8.5 6.5v11M15.5 6.5v11" />
+            </svg>
+            <span class="music-toggle__label">Pause music</span>
+          </button>
+        </div>
+
+        <h3>Navigation buttons</h3>
+        <div class="ds-row">
+          <button class="btn btn--ghost" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg>
+            <span>Back (disabled)</span>
+          </button>
+          <button class="btn btn--ghost" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg>
+            <span>Back</span>
+          </button>
+          <button class="btn btn--primary" type="button">
+            <span>Next</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+          </button>
+          <button class="btn btn--primary" type="button">
+            <span>Read again</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+          </button>
+        </div>
+
+        <h3>Progress indicator (scene 3 of 8)</h3>
+        <div class="ds-progress-wrap">
+          <nav class="progress" aria-label="Example progress">
+            <ol class="progress__list">
+              <li><button class="progress__step is-complete" type="button" aria-label="Scene 1 example"><span class="progress__bar"></span></button></li>
+              <li><button class="progress__step is-complete" type="button" aria-label="Scene 2 example"><span class="progress__bar"></span></button></li>
+              <li><button class="progress__step is-active" type="button" aria-label="Scene 3 example" aria-current="step"><span class="progress__bar"></span></button></li>
+              <li><button class="progress__step" type="button" aria-label="Scene 4 example"><span class="progress__bar"></span></button></li>
+              <li><button class="progress__step" type="button" aria-label="Scene 5 example"><span class="progress__bar"></span></button></li>
+              <li><button class="progress__step" type="button" aria-label="Scene 6 example"><span class="progress__bar"></span></button></li>
+              <li><button class="progress__step" type="button" aria-label="Scene 7 example"><span class="progress__bar"></span></button></li>
+              <li><button class="progress__step" type="button" aria-label="Scene 8 example"><span class="progress__bar"></span></button></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <section aria-labelledby="ds-components-title">
+        <h2 id="ds-components-title">Components</h2>
+        <p class="ds-note">Live samples using the site classes and the photos in <code>assets/img</code>.</p>
+
+        <div class="ds-cluster">
+          <article class="letter ds-letter">
+            <p class="letter__date">A letter for Aris Marie</p>
+            <p class="letter__line letter__salutation">My dearest Aris Marie,</p>
+            <p class="letter__line">
+              I have started this letter so many times in my head, and every time I stopped because words never
+              felt big enough. But I am done waiting for perfect. Here is the truth: I love you.
+            </p>
+            <div class="letter__signoff">
+              <p>With all my love,</p>
+              <p class="letter__name">Tim</p>
+            </div>
+          </article>
+
+          <div class="ds-photos">
+            <figure class="photo-card ds-photo">
+              <div class="photo-card__frame">
+                <img src="../../assets/img/aris-portrait-face.jpg" width="832" height="1104" alt="Aris smiling with colorful paint on her face" />
+              </div>
+              <figcaption class="photo-card__caption">
+                <span class="photo-card__name">Ari</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card ds-photo">
+              <div class="photo-card__frame">
+                <img src="../../assets/img/aris-full-body.png" width="562" height="562" alt="Aris in a gown, smiling and holding balloons outdoors" />
+              </div>
+              <figcaption class="photo-card__caption">
+                <span class="photo-card__name">Mae</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="divider" aria-hidden="true" style="margin-bottom: 0">
+            <span></span>
+            <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.2-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.2-7.2 9.4-7.2 9.4z" /></svg>
+            <span></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

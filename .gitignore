@@ -1,0 +1,8 @@
+# Local photo alternates not used by the site
+assets/img/aris-portrait-face(2).jpg
+assets/img/tim-full-body.jpg
+assets/img/tim-fullbody-layingdown.jpg
+
+# OS files
+.DS_Store
+Thumbs.db

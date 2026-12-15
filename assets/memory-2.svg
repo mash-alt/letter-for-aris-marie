@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf1e8" />
+      <stop offset="0.55" stop-color="#f4ded9" />
+      <stop offset="1" stop-color="#e9c8c1" />
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf4e3" />
+      <stop offset="1" stop-color="#f3d9c2" />
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8a091" />
+      <stop offset="1" stop-color="#9f7768" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)" />
+
+  <path d="M168 628V348a232 232 0 0 1 464 0v280z" fill="url(#light)" />
+  <path d="M168 628V348a232 232 0 0 1 464 0v280" fill="none" stroke="#c2a167" stroke-width="3" opacity="0.55" />
+  <path d="M400 116V628M168 400h464" fill="none" stroke="#c2a167" stroke-width="2" opacity="0.35" />
+
+  <path d="M0 748c180-40 620-40 800 0v252H0z" fill="url(#table)" />
+  <path d="M0 748c180-40 620-40 800 0" fill="none" stroke="#fffdf8" stroke-width="2" opacity="0.3" />
+
+  <g>
+    <ellipse cx="292" cy="762" rx="138" ry="30" fill="#7e5c4f" opacity="0.3" />
+    <ellipse cx="292" cy="752" rx="132" ry="26" fill="#fbf5ec" />
+    <path d="M206 622h172c-4 78-32 122-86 122s-82-44-86-122z" fill="#fffdf8" stroke="#c2a167" stroke-width="2.5" />
+    <path d="M232 650h120" fill="none" stroke="#e9c5c1" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+    <path d="M378 652c48-4 62 48 14 66" fill="none" stroke="#fffdf8" stroke-width="14" stroke-linecap="round" />
+    <g fill="none" stroke="#8a6d5e" stroke-width="6" stroke-linecap="round" opacity="0.42">
+      <path d="M258 588c-18-22 18-34 0-58" />
+      <path d="M300 584c-16-20 16-30 0-52" />
+      <path d="M338 590c-14-18 14-28 0-46" />
+    </g>
+  </g>
+
+  <g>
+    <ellipse cx="524" cy="770" rx="126" ry="28" fill="#7e5c4f" opacity="0.3" />
+    <ellipse cx="524" cy="760" rx="120" ry="24" fill="#fbf5ec" />
+    <path d="M446 634h156c-4 70-28 112-78 112s-74-42-78-112z" fill="#fffdf8" stroke="#c2a167" stroke-width="2.5" />
+    <path d="M470 660h108" fill="none" stroke="#e9c5c1" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+    <path d="M604 662c44-4 56 44 12 60" fill="none" stroke="#fffdf8" stroke-width="13" stroke-linecap="round" />
+    <g fill="none" stroke="#8a6d5e" stroke-width="6" stroke-linecap="round" opacity="0.42">
+      <path d="M494 602c-16-20 16-30 0-52" />
+      <path d="M534 598c-14-18 14-28 0-46" />
+    </g>
+  </g>
+
+  <path d="M400 676s-22-13-22-29a13 13 0 0 1 22-9 13 13 0 0 1 22 9c0 16-22 29-22 29z" fill="#c88f8b" opacity="0.9" />
+
+  <text x="400" y="946" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="5" fill="#fbf5ec" opacity="0.78">REPLACE THIS PHOTO</text>
+</svg>
