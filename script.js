@@ -35,8 +35,8 @@ function initSlideshow() {
   function updateUI() {
     const last = index === total - 1;
     if (prevBtn) prevBtn.disabled = index === 0;
-    if (nextLabel) nextLabel.textContent = last ? 'Read again' : 'Next';
-    if (nextBtn) nextBtn.setAttribute('aria-label', last ? 'Read again from the first scene' : 'Next scene');
+    if (nextLabel) nextLabel.textContent = last ? 'run it back' : 'go on';
+    if (nextBtn) nextBtn.setAttribute('aria-label', last ? 'run it back from the top, sweetheart' : 'next slide, sweetheart');
     if (currentCounter) currentCounter.textContent = String(index + 1);
 
     steps.forEach((step, i) => {
@@ -49,14 +49,14 @@ function initSlideshow() {
 
     if (controlsHint) {
       controlsHint.textContent = last
-        ? 'Click anywhere to read it again, or use the arrow keys.'
-        : 'Click anywhere or use the arrow keys to move through the letter.';
+        ? 'click anywhere to run it back, or use the arrow keys, kiddo.'
+        : 'click anywhere or use the arrow keys, sweetheart.';
     }
   }
 
   function announce() {
     if (!announcer) return;
-    announcer.textContent = `Scene ${index + 1} of ${total}: ${sceneTitle(scenes[index])}`;
+    announcer.textContent = `okay, scene ${index + 1} of ${total}: ${sceneTitle(scenes[index])}`;
   }
 
   function applySceneState(focusHeading) {
@@ -394,11 +394,11 @@ function initMusic() {
 
   function setButtonState(isPlaying) {
     button.setAttribute('aria-pressed', String(isPlaying));
-    if (label) label.textContent = isPlaying ? 'Pause music' : 'Play music';
+    if (label) label.textContent = isPlaying ? 'pause the song' : 'play the song';
   }
 
   function showUnavailable() {
-    if (label) label.textContent = 'Music unavailable';
+    if (label) label.textContent = 'music is stuck';
     window.clearTimeout(labelResetTimer);
     labelResetTimer = window.setTimeout(() => {
       if (!playing) setButtonState(false);

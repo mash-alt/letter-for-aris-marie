@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#fbf5ec" />
     <meta
       name="description"
-      content="A love letter for Aris Marie, from Tim: an interactive slideshow of feelings, memories, appreciation, and the words that matter most."
+      content="a very serious letter for aris marie from tim: feelings, photos, questionable dad jokes, and one (1) earned it by the weeknd."
     />
-    <title>A Letter for Aris Marie</title>
+    <title>for aris marie: a very serious letter (obviously)</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbf5ec'/%3E%3Cpath d='M16 25s-8-4.6-8-10.2A4.6 4.6 0 0 1 16 11a4.6 4.6 0 0 1 8 3.8C24 20.4 16 25 16 25z' fill='%23c88f8b'/%3E%3C/svg%3E"
@@ -27,25 +27,25 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#slideshow">Skip to the presentation</a>
+    <a class="skip-link" href="#slideshow">skip to the slides, princess</a>
 
     <canvas id="particles" aria-hidden="true"></canvas>
 
     <div class="app">
       <header class="site-header">
         <div class="site-header__inner">
-          <button class="brand" id="brand-home" type="button" aria-label="Go to the first scene">
+          <button class="brand" id="brand-home" type="button" aria-label="go back to the first slide, princess">
             <svg class="brand__heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M12 20.5s-7.2-4.2-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.2-7.2 9.4-7.2 9.4z" />
             </svg>
-            <span class="brand__text">for Aris Marie</span>
+            <span class="brand__text">dada's favorite girl</span>
           </button>
 
           <p class="scene-counter" aria-hidden="true">
             <span id="scene-current">1</span><span class="scene-counter__sep">/</span><span id="scene-total">8</span>
           </p>
 
-          <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" title="Earned It (Fifty Shades of Grey) by The Weeknd">
+          <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" title="earned it (fifty shades of grey) by the weeknd. press play, princess.">
             <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M9 17.5V6.8l9-1.8v10.7" />
               <circle cx="6.8" cy="17.6" r="2.3" />
@@ -54,49 +54,49 @@
             <svg class="music-toggle__icon music-toggle__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M8.5 6.5v11M15.5 6.5v11" />
             </svg>
-            <span class="music-toggle__label" id="music-label">Play music</span>
+            <span class="music-toggle__label" id="music-label">play the song</span>
           </button>
         </div>
 
-        <nav class="progress" aria-label="Scenes">
+        <nav class="progress" aria-label="the slides">
           <ol class="progress__list" id="progress-list">
             <li>
-              <button class="progress__step is-active" type="button" data-goto="0" aria-label="Scene 1 of 8: A letter for you" aria-current="step">
+              <button class="progress__step is-active" type="button" data-goto="0" aria-label="Scene 1 of 8: a very serious letter for you" aria-current="step">
                 <span class="progress__bar"></span>
               </button>
             </li>
             <li>
-              <button class="progress__step" type="button" data-goto="1" aria-label="Scene 2 of 8: From Tim">
+              <button class="progress__step" type="button" data-goto="1" aria-label="Scene 2 of 8: yes, that's me">
                 <span class="progress__bar"></span>
               </button>
             </li>
             <li>
-              <button class="progress__step" type="button" data-goto="2" aria-label="Scene 3 of 8: What you do to me">
+              <button class="progress__step" type="button" data-goto="2" aria-label="Scene 3 of 8: you turn a boring tuesday into a whole thing">
                 <span class="progress__bar"></span>
               </button>
             </li>
             <li>
-              <button class="progress__step" type="button" data-goto="3" aria-label="Scene 4 of 8: The moments I keep">
+              <button class="progress__step" type="button" data-goto="3" aria-label="Scene 4 of 8: the little things i keep bringing up">
                 <span class="progress__bar"></span>
               </button>
             </li>
             <li>
-              <button class="progress__step" type="button" data-goto="4" aria-label="Scene 5 of 8: Thank you">
+              <button class="progress__step" type="button" data-goto="4" aria-label="Scene 5 of 8: couldn't be prouder">
                 <span class="progress__bar"></span>
               </button>
             </li>
             <li>
-              <button class="progress__step" type="button" data-goto="5" aria-label="Scene 6 of 8: The letter">
+              <button class="progress__step" type="button" data-goto="5" aria-label="Scene 6 of 8: the letter, obviously">
                 <span class="progress__bar"></span>
               </button>
             </li>
             <li>
-              <button class="progress__step" type="button" data-goto="6" aria-label="Scene 7 of 8: Always">
+              <button class="progress__step" type="button" data-goto="6" aria-label="Scene 7 of 8: my favorite success story">
                 <span class="progress__bar"></span>
               </button>
             </li>
             <li>
-              <button class="progress__step" type="button" data-goto="7" aria-label="Scene 8 of 8: Tim and Aris">
+              <button class="progress__step" type="button" data-goto="7" aria-label="Scene 8 of 8: tim and aris, side by side">
                 <span class="progress__bar"></span>
               </button>
             </li>
@@ -113,16 +113,17 @@
                 <path d="M12 20.5s-7.2-4.2-7.2-9.4A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.2 2.7c0 5.2-7.2 9.4-7.2 9.4z" />
               </svg>
             </span>
-            <p class="scene__kicker anim anim--up" style="--d: 1">For Aris Marie, on a quiet evening</p>
+            <p class="scene__kicker anim anim--up" style="--d: 1">hello, princess. sit down for a second.</p>
             <h1 class="scene__title scene__title--hero anim anim--up" id="scene-1-title" tabindex="-1" style="--d: 2">
-              A Letter <em>for You</em>
+              a very serious letter <em>for you</em>
             </h1>
             <p class="scene__lead anim anim--up" style="--d: 3">
-              I have wanted to tell you how much you mean to me, but some feelings deserve more than a hurried
-              conversation. So I made you this: a quiet place, a few honest words, and all the love I carry for you.
+              you mean a lot to me, sweetheart, and i have a reputation to maintain, so i put the soft stuff in a
+              slideshow. there's feelings in here, some photos of me being dramatic, and one (1) very serious
+              letter. handle with care, princess.
             </p>
-            <p class="scene__hand anim anim--fade" style="--d: 4">Take your time. This one is yours.</p>
-            <p class="scene__hint anim anim--fade" style="--d: 5">Click anywhere or press Next to begin</p>
+            <p class="scene__hand anim anim--fade" style="--d: 4">take your time. dada's got this.</p>
+            <p class="scene__hint anim anim--fade" style="--d: 5">click anywhere or hit next, pretty lady. no pressure.</p>
           </div>
         </section>
 
@@ -136,7 +137,7 @@
                     src="assets/img/tim-portrait-face.jpg"
                     width="480"
                     height="640"
-                    alt="Black-and-white portrait of Tim, resting his hand against his temple"
+                    alt="black-and-white portrait of tim, resting his hand on his temple like a thoughtful boy"
                   />
                 </div>
                 <div class="portrait__frame photo-cluster__frame photo-cluster__frame--side">
@@ -144,7 +145,7 @@
                     src="assets/img/tim-full-body.jpg"
                     width="300"
                     height="300"
-                    alt="Full-body portrait of Tim against a dark background"
+                    alt="full-body portrait of tim against a dark background"
                   />
                 </div>
                 <div class="portrait__frame photo-cluster__frame photo-cluster__frame--side photo-cluster__frame--bottom">
@@ -152,26 +153,26 @@
                     src="assets/img/tim-fullbody-layingdown.jpg"
                     width="453"
                     height="677"
-                    alt="Tim reclining in a portrait on a dark bed"
+                    alt="tim reclining on a bed in a portrait, doing his best"
                   />
                 </div>
               </div>
               <figcaption class="portrait__caption">
                 <span class="portrait__name">Tim</span>
-                <span class="portrait__note">The one writing this letter.</span>
+                <span class="portrait__note">the one responsible for all this, unfortunately.</span>
               </figcaption>
             </figure>
 
             <div class="scene__copy">
-              <p class="scene__kicker anim anim--up" style="--d: 1">From me to you</p>
+              <p class="scene__kicker anim anim--up" style="--d: 1">what's cookin', pretty lady?</p>
               <h2 class="scene__title scene__title--section anim anim--up" id="scene-2-title" tabindex="-1" style="--d: 2">
-                This is me, <em>saying it plainly.</em>
+                yes, that's me. <em>try to contain yourself.</em>
               </h2>
               <p class="scene__body anim anim--up" style="--d: 3">
-                Aris Marie, I am better at feeling things than saying them out loud. So I put the words here,
-                where they could wait for you.
+                look, aris marie, i'm better at dramatic pauses than saying things out loud. so i put the words
+                here, where they can wait for you.
               </p>
-              <p class="scene__hand anim anim--fade" style="--d: 4">Thank you for being patient with my heart.</p>
+              <p class="scene__hand anim anim--fade" style="--d: 4">thanks for putting up with the dramatics, sweetheart.</p>
             </div>
           </div>
         </section>
@@ -179,16 +180,16 @@
         <!-- Scene 3 · Feelings -->
         <section class="scene scene--feelings" id="scene-3" data-scene="2" aria-labelledby="scene-3-title" inert aria-hidden="true">
           <div class="scene__inner scene__inner--center scene__inner--wide">
-            <p class="scene__kicker anim anim--fade" style="--d: 0">What you do to me</p>
+            <p class="scene__kicker anim anim--fade" style="--d: 0">exhibit b: the feelings portion</p>
             <h2 class="scene__title anim anim--zoom" id="scene-3-title" tabindex="-1" style="--d: 1">
-              You make ordinary days feel <em>extraordinary.</em>
+              you turn a boring tuesday into <em>a whole thing, miss ma'am.</em>
             </h2>
             <p class="scene__body anim anim--up" style="--d: 2">
-              With you, even a quiet evening feels full. You make me calm when my mind is loud, and you make the
-              smallest things feel worth noticing. I love how safe I feel with you, and how much more like myself
-              I become when you are near.
+              you're a menace, honestly. a normal evening somehow turns into a core memory, and suddenly i'm a guy
+              who laughs at your jokes before the punchline. embarrassing behavior, really. i'd be annoyed if i
+              weren't so proud. don't let it go to your head, kid.
             </p>
-            <p class="scene__hand scene__hand--large anim anim--fade" style="--d: 3">You feel like home.</p>
+            <p class="scene__hand scene__hand--large anim anim--fade" style="--d: 3">you're my favorite menace, obviously.</p>
           </div>
         </section>
 
@@ -196,16 +197,17 @@
         <section class="scene scene--memories" id="scene-4" data-scene="3" aria-labelledby="scene-4-title" inert aria-hidden="true">
           <div class="scene__inner scene__inner--split">
             <div class="scene__copy">
-              <p class="scene__kicker anim anim--up" style="--d: 0">Memories I keep</p>
+              <p class="scene__kicker anim anim--up" style="--d: 0">the evidence locker, apparently</p>
               <h2 class="scene__title scene__title--section anim anim--up" id="scene-4-title" tabindex="-1" style="--d: 1">
-                The small things <em>that stayed.</em>
+                the little things <em>i keep bringing up.</em>
               </h2>
               <p class="scene__body anim anim--up" style="--d: 2">
-                I keep the small things. The way you laugh before the punchline. The songs that always bring you
-                back to me. The long conversations that somehow never run out. I remember how you looked in
-                ordinary light, and how those ordinary days became the ones I miss most.
+                you laugh at your own jokes before the punchline, which honestly? respect. you talk about the same
+                song for six business days and i let you. somewhere between the long conversations and the
+                absolutely nothing moments, you became my favorite person to be dramatic about. not that i'm
+                keeping score. (i'm keeping score.)
               </p>
-              <p class="scene__hand anim anim--fade" style="--d: 3">I would live those days again, slowly.</p>
+              <p class="scene__hand anim anim--fade" style="--d: 3">i'd do the whole thing again. even the parts where you're wrong.</p>
             </div>
 
             <div class="memories-gallery anim anim--zoom" style="--d: 1">
@@ -216,11 +218,11 @@
                     width="800"
                     height="1000"
                     loading="lazy"
-                    alt="Placeholder illustration of two coffee cups and steam, ready to be replaced with a favorite memory photo"
+                    alt="placeholder illustration of two coffee cups and steam, standing in for a favorite memory"
                   />
                 </div>
                 <figcaption class="polaroid__caption">
-                  <span class="polaroid__title">Two cups, one conversation</span>
+                  <span class="polaroid__title">two cups, one (1) very long conversation</span>
                 </figcaption>
               </figure>
 
@@ -231,11 +233,11 @@
                     width="828"
                     height="828"
                     loading="lazy"
-                    alt="Blue-toned halftone portrait of Aris"
+                    alt="blue-toned halftone portrait of aris, acting mysterious"
                   />
                 </div>
                 <figcaption class="polaroid__caption">
-                  <span class="polaroid__title">Aris in blue</span>
+                  <span class="polaroid__title">aris in blue, acting mysterious</span>
                 </figcaption>
               </figure>
 
@@ -246,11 +248,11 @@
                     width="560"
                     height="685"
                     loading="lazy"
-                    alt="Aris in a gown, smiling and holding balloons outdoors"
+                    alt="aris in a gown, smiling and holding balloons outdoors"
                   />
                 </div>
                 <figcaption class="polaroid__caption">
-                  <span class="polaroid__title">Aris on a favorite day</span>
+                  <span class="polaroid__title">aris on a big day, looking suspiciously grown up</span>
                 </figcaption>
               </figure>
             </div>
@@ -260,49 +262,49 @@
         <!-- Scene 5 · Appreciation -->
         <section class="scene scene--appreciation" id="scene-5" data-scene="4" aria-labelledby="scene-5-title" inert aria-hidden="true">
           <div class="scene__inner scene__inner--center scene__inner--wide">
-            <p class="scene__kicker anim anim--fade" style="--d: 0">Thank you</p>
+            <p class="scene__kicker anim anim--fade" style="--d: 0">okay, appreciation time</p>
             <h2 class="scene__title anim anim--zoom" id="scene-5-title" tabindex="-1" style="--d: 1">
-              Thank you for being <em>exactly who you are.</em>
+              couldn't be prouder of <em>exactly who you are.</em>
             </h2>
             <p class="scene__body anim anim--up" style="--d: 2">
-              Thank you for your patience when I am not easy to reach. Thank you for your softness, your humor,
-              the way you care for people without being asked. Thank you for making me feel seen, and for choosing
-              kindness even on the hard days. I notice all of it, and I am grateful for all of you.
+              you're suspiciously patient with me, which i'm choosing to ignore. you're funny, you're kind when
+              nobody's watching, and you check on people like it's a full-time job. you make the hard days feel
+              less like a whole production. i notice all of it, and i'm stupidly proud of you.
             </p>
-            <p class="scene__hand scene__hand--large anim anim--fade" style="--d: 3">You make me want to be better.</p>
+            <p class="scene__hand scene__hand--large anim anim--fade" style="--d: 3">you make me want to get my act together. annoying, honestly.</p>
           </div>
         </section>
 
         <!-- Scene 6 · The letter -->
         <section class="scene scene--letter" id="scene-6" data-scene="5" aria-labelledby="scene-6-title" inert aria-hidden="true">
           <div class="scene__inner scene__inner--letter">
-            <h2 class="sr-only" id="scene-6-title" tabindex="-1">The letter</h2>
-            <article class="letter" aria-label="A love letter from Tim to Aris Marie">
-              <p class="letter__date anim anim--fade" style="--d: 0">A letter for Aris Marie</p>
+            <h2 class="sr-only" id="scene-6-title" tabindex="-1">the letter, obviously</h2>
+            <article class="letter" aria-label="a very serious letter from tim to aris marie">
+              <p class="letter__date anim anim--fade" style="--d: 0">the official letter (no refunds)</p>
 
-              <p class="letter__line letter__salutation anim anim--ink" style="--d: 0">My dearest Aris Marie,</p>
+              <p class="letter__line letter__salutation anim anim--ink" style="--d: 0">dear aris marie (my favorite menace),</p>
               <p class="letter__line anim anim--ink" style="--d: 1">
-                I have started this letter so many times in my head, and every time I stopped because words never
-                felt big enough. But I am done waiting for perfect. Here is the truth: I love you. Not only the
-                bright, easy parts, but the quiet parts too, the stubborn parts, the days when you are tired and
-                the moments when you are entirely yourself.
+                i've tried to write this like a normal person and honestly? not my best work. so here's the
+                unpolished version: i'm proud of you. not in a boring handshake way, in a 'i'd remind you every
+                day if you let me' way. you're funny, you're weird, and i'd brag about you on purpose.
               </p>
               <p class="letter__line anim anim--ink" style="--d: 2">
-                I love the way you laugh before the punchline. I love how you make ordinary afternoons feel like
-                something worth remembering. I love how you listen, how you care, how you make me feel at home even
-                when the world feels uncertain.
+                i appreciate how you laugh before the punchline, how you turn an ordinary afternoon into a whole
+                event, and how you're kind when nobody's keeping score. that last one's the real flex. i notice
+                it. i'm observant like that.
               </p>
               <p class="letter__line anim anim--ink" style="--d: 3">
-                I do not know what every year ahead will look like, but I know I want to keep choosing you. I want
-                to be gentle with your heart, proud of your victories, and steady beside you when life is heavy.
+                you don't have to have everything figured out. you're allowed to be a mess, change your mind, or
+                have a whole crisis over a small thing. i'll be over here being annoyingly supportive and keeping
+                my opinions mostly to myself. mostly.
               </p>
               <p class="letter__line anim anim--ink" style="--d: 4">
-                Thank you for being you, Aris Marie. You are my favorite hello, my safest place, and the best part
-                of my story. I will keep choosing you, every single day.
+                wherever you end up, you've got a permanent spot on my team. come find me for advice, a ride, or a
+                dad joke you didn't ask for. it's in the manual somewhere.
               </p>
 
               <div class="letter__signoff anim anim--ink" style="--d: 5">
-                <p>With all my love,</p>
+                <p>with all my questionable wisdom,</p>
                 <p class="letter__name">Tim</p>
               </div>
               <svg class="letter__flourish anim anim--fade" style="--d: 6" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
@@ -323,28 +325,30 @@
               </svg>
               <span></span>
             </div>
-            <p class="scene__kicker anim anim--fade" style="--d: 1">And one last thing</p>
+            <p class="scene__kicker anim anim--fade" style="--d: 1">one last thing, then i'll stop yapping</p>
             <h2 class="scene__title anim anim--up" id="scene-7-title" tabindex="-1" style="--d: 2">
-              Wherever life takes us, <em>you will always be my favorite chapter.</em>
+              wherever life takes you, <em>you'll always be my favorite success story.</em>
             </h2>
             <p class="scene__body anim anim--up" style="--d: 3">
-              If you ever wonder how much you matter, come back to this letter. You are loved, deeply and gently,
-              exactly as you are. Thank you for letting me love you. Thank you for being my home.
+              if you ever forget how much you matter, come back and read this again. you don't need to be anyone
+              else, and you don't need to have it all together. you just need to keep being you, which, honestly,
+              you're already annoyingly good at. i'm not biased. okay, i'm a little biased.
             </p>
-            <p class="closing-line anim anim--zoom" style="--d: 4">Forever in my thoughts.</p>
-            <p class="scene__hand anim anim--fade" style="--d: 5">Always, Tim</p>
+            <p class="closing-line anim anim--zoom" style="--d: 4">forever in your corner. no refunds.</p>
+            <p class="scene__hand anim anim--fade" style="--d: 5">your favorite dad-type, tim</p>
           </div>
         </section>
 
         <!-- Scene 8 · Tim and Aris -->
         <section class="scene scene--final" id="scene-8" data-scene="7" aria-labelledby="scene-8-title" inert aria-hidden="true">
           <div class="scene__inner scene__inner--final">
-            <p class="scene__kicker anim anim--up" style="--d: 0">Tim and Aris</p>
+            <p class="scene__kicker anim anim--up" style="--d: 0">exhibit z: tim and aris</p>
             <h2 class="scene__title scene__title--section anim anim--up" id="scene-8-title" tabindex="-1" style="--d: 1">
-              Side by side, <em>always.</em>
+              side by side, <em>whether you like it or not.</em>
             </h2>
             <p class="scene__body scene__body--center anim anim--fade" style="--d: 2">
-              From Tim, to Aris. Some things are simply better together.
+              from tim, to aris: you're stuck with me. some things are simply better together, and honestly, we're
+              kind of the proof.
             </p>
 
             <div class="duo">
@@ -355,7 +359,7 @@
                     width="480"
                     height="640"
                     loading="lazy"
-                    alt="Black-and-white portrait of Tim, resting his hand against his temple"
+                    alt="black-and-white portrait of tim, resting his hand on his temple like a thoughtful boy"
                   />
                 </div>
                 <figcaption class="photo-card__caption">
@@ -370,7 +374,7 @@
                     width="828"
                     height="1472"
                     loading="lazy"
-                    alt="Aris smiling with colorful paint on her face"
+                    alt="aris with colorful paint on her face, smiling like a menace"
                   />
                 </div>
                 <figcaption class="photo-card__caption">
@@ -379,22 +383,22 @@
               </figure>
             </div>
 
-            <p class="scene__hand final-sign anim anim--fade" style="--d: 4">With all my love, Tim</p>
+            <p class="scene__hand final-sign anim anim--fade" style="--d: 4">with pride and mild concern, tim</p>
           </div>
         </section>
       </main>
 
       <footer class="controls">
-        <p class="controls__hint" id="controls-hint">Click anywhere or use the arrow keys to move through the letter.</p>
+        <p class="controls__hint" id="controls-hint">click anywhere or use the arrow keys, sweetheart.</p>
         <div class="controls__buttons">
           <button class="btn btn--ghost" id="prev-btn" type="button" disabled>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M14.5 6.5 9 12l5.5 5.5" />
             </svg>
-            <span>Back</span>
+            <span>back</span>
           </button>
           <button class="btn btn--primary" id="next-btn" type="button">
-            <span id="next-label">Next</span>
+            <span id="next-label">go on</span>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M9.5 6.5 15 12l-5.5 5.5" />
             </svg>
@@ -405,7 +409,7 @@
 
     <p class="sr-only" id="scene-announcer" role="status" aria-live="polite"></p>
     <noscript>
-      <p class="noscript-note">Enable JavaScript to move through the scenes and hear the music.</p>
+      <p class="noscript-note">turn on javascript so the slides and the song actually work, princess.</p>
     </noscript>
 
     <audio id="story-music" preload="none" loop></audio>
