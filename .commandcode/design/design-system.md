@@ -123,7 +123,7 @@ All controls keep a 44px minimum hit height except progress segments (32px heigh
 ## Scenes and navigation
 
 1. **Opening** — "A Letter for You" with seal mark, kicker, lead, handwritten hint.
-2. **From Tim** — three-photo cluster of Tim (lead portrait + two side photos) with caption, handwritten kicker and message.
+2. **From Tim** — 3×3 nine-photo wall of Tim with caption, handwritten kicker and message.
 3. **What you do to me** — centered feelings statement.
 4. **The moments I keep** — text column + three-polaroid memory gallery (coffee-cup illustration, Aris in blue, Aris on a favorite day).
 5. **Thank you** — appreciation statement.

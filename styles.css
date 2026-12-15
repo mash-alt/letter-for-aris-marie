@@ -641,33 +641,30 @@ h2[tabindex="-1"]:focus {
 }
 
 .photo-cluster {
-  width: clamp(15rem, 28vw, 20rem);
+  width: clamp(17rem, 33vw, 25rem);
 }
 
 .photo-cluster__grid {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .photo-cluster__frame {
-  rotate: 1.2deg;
+  rotate: 1deg;
 }
 
-.photo-cluster__frame--lead {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  align-self: center;
-  rotate: -1.4deg;
+.photo-cluster__frame:nth-child(3n + 1) {
+  rotate: -1.2deg;
 }
 
-.photo-cluster__frame--side {
-  grid-column: 2;
+.photo-cluster__frame:nth-child(3n + 2) {
+  rotate: 0.8deg;
 }
 
-.photo-cluster__frame--bottom {
-  rotate: -1deg;
+.photo-cluster__frame:nth-child(3n + 3) {
+  rotate: -0.6deg;
 }
 
 .memories-gallery {
@@ -1120,7 +1117,7 @@ h2[tabindex="-1"]:focus {
   }
 
   .photo-cluster {
-    width: min(60vw, 16rem);
+    width: min(78vw, 20rem);
   }
 
   .memories-gallery {
