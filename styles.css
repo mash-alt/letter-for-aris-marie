@@ -630,18 +630,82 @@ h2[tabindex="-1"]:focus {
 
 /* Photos and memory frames ----------------------------------------------- */
 
-.portrait,
-.polaroid {
+.polaroid,
+.photo-cluster {
   justify-self: center;
   margin: 0;
 }
 
-.portrait {
-  width: clamp(14rem, 27vw, 19rem);
-}
-
 .polaroid {
   width: clamp(13rem, 25vw, 18rem);
+}
+
+.photo-cluster {
+  width: clamp(15rem, 28vw, 20rem);
+}
+
+.photo-cluster__grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.photo-cluster__frame {
+  rotate: 1.2deg;
+}
+
+.photo-cluster__frame--lead {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  rotate: -1.4deg;
+}
+
+.photo-cluster__frame--side {
+  grid-column: 2;
+}
+
+.photo-cluster__frame--bottom {
+  rotate: -1deg;
+}
+
+.memories-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  justify-self: center;
+  width: min(100%, 30rem);
+  margin: 0;
+}
+
+.memories-gallery .polaroid {
+  width: 100%;
+}
+
+.memories-gallery .polaroid:nth-child(1) {
+  margin-top: var(--space-2);
+}
+
+.memories-gallery .polaroid:nth-child(2) {
+  margin-top: var(--space-8);
+}
+
+.memories-gallery .polaroid:nth-child(1) .polaroid__frame {
+  rotate: -1.3deg;
+}
+
+.memories-gallery .polaroid:nth-child(2) .polaroid__frame {
+  rotate: 1.4deg;
+}
+
+.memories-gallery .polaroid__caption {
+  margin-top: var(--space-3);
+}
+
+.memories-gallery .polaroid__title {
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
 }
 
 .portrait__frame,
@@ -1011,7 +1075,7 @@ h2[tabindex="-1"]:focus {
 /* Hover affordances only where hover is real ----------------------------- */
 
 @media (hover: hover) {
-  .portrait:hover .portrait__frame,
+  .photo-cluster:hover .photo-cluster__frame,
   .polaroid:hover .polaroid__frame,
   .photo-card:hover .photo-card__frame {
     rotate: 0deg;
@@ -1019,7 +1083,7 @@ h2[tabindex="-1"]:focus {
     box-shadow: var(--shadow-photo-hover);
   }
 
-  .portrait:hover .portrait__frame img,
+  .photo-cluster:hover .photo-cluster__frame img,
   .polaroid:hover .polaroid__frame img,
   .photo-card:hover .photo-card__frame img {
     transform: scale(1.04);
@@ -1046,9 +1110,12 @@ h2[tabindex="-1"]:focus {
     max-width: 34rem;
   }
 
-  .portrait,
-  .polaroid {
-    width: min(44vw, 13rem);
+  .photo-cluster {
+    width: min(60vw, 16rem);
+  }
+
+  .memories-gallery {
+    width: min(100%, 22rem);
   }
 
   .portrait__caption,
@@ -1094,6 +1161,18 @@ h2[tabindex="-1"]:focus {
 
   .duo {
     gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .memories-gallery {
+    gap: var(--space-2);
+  }
+
+  .memories-gallery .polaroid:nth-child(1) {
+    margin-top: 0;
+  }
+
+  .memories-gallery .polaroid:nth-child(2) {
     margin-top: var(--space-5);
   }
 

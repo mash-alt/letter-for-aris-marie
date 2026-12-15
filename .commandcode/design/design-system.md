@@ -123,13 +123,13 @@ All controls keep a 44px minimum hit height except progress segments (32px heigh
 ## Scenes and navigation
 
 1. **Opening** — "A Letter for You" with seal mark, kicker, lead, handwritten hint.
-2. **From Tim** — portrait frame with caption + handwritten kicker and message.
+2. **From Tim** — three-photo cluster of Tim (lead portrait + two side photos) with caption, handwritten kicker and message.
 3. **What you do to me** — centered feelings statement.
-4. **The moments I keep** — text column + coffee-cup polaroid.
+4. **The moments I keep** — text column + two-polaroid memory gallery (coffee-cup illustration and Aris in blue).
 5. **Thank you** — appreciation statement.
 6. **The letter** — left-aligned handwritten letter sheet with date, salutation, four paragraphs, sign-off and flourish.
 7. **Always** — final emotional message with "Forever in my thoughts." closing line.
-8. **Ari and Mae** — two side-by-side photo cards + "With all my love, Tim".
+8. **Ari and Mae** — two side-by-side photo cards (Aris paint portrait + Aris in a gown) + "With all my love, Tim".
 
 Navigation: click/tap anywhere in the stage, Next/Back buttons (Next becomes "Read again" on scene 8 and wraps to scene 1), clickable progress segments, `ArrowRight/Down/PageDown/Space/Enter` next, `ArrowLeft/Up/PageUp` previous, `Home` first, `End` last. After each change, focus moves to the scene heading, `aria-hidden`/`inert` swap, and a polite live region announces "Scene N of 8: <title>". Interactive controls are exempt from the Enter/Space global shortcut.
 
